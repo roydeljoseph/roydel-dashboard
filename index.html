@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- Makes the dashboard display properly on phones, tablets, and computers -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Roydel School Operating System</title>
+
+  <!-- style.css must be saved in the SAME folder as this index.html file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-icon">RS</div>
+        <div>
+          <h1>Roydel School</h1>
+          <p>Personal Learning OS</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <!-- JavaScript uses data-page to decide what appears in the main area -->
+        <button class="menu-item active" data-page="Dashboard">Dashboard</button>
+        <button class="menu-item" data-page="Daily Tracker">Daily Tracker</button>
+        <button class="menu-item" data-page="Weekly Review">Weekly Review</button>
+        <button class="menu-item" data-page="Monthly Evaluation">Monthly Evaluation</button>
+        <button class="menu-item" data-page="Resource Library">Resource Library</button>
+        <button class="menu-item" data-page="Assessment Bank">Assessment Bank</button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer backup-panel">
+  <div class="stage-mini-card">
+    <p>Current Stage</p>
+    <strong>Foundation</strong>
+  </div>
+
+  <div class="backup-section">
+    <p class="backup-title">Settings / Backup</p>
+
+    <div class="backup-buttons">
+      <button type="button" class="backup-btn" id="exportDataBtn">
+        Export Data
+      </button>
+
+      <button type="button" class="backup-btn" id="importDataBtn">
+        Import Data
+      </button>
+
+      <!-- Hidden file picker used by JavaScript for importing backup JSON files -->
+      <input 
+        type="file" 
+        id="importDataInput" 
+        accept=".json,application/json" 
+        hidden 
+      />
+    </div>
+  </div>
+</div>
+  </aside>
+
+  <main class="app">
+    <header class="top-header">
+      <div>
+        <p class="eyebrow">Learning Command Center</p>
+        <h2>Roydel School Operating System</h2>
+      </div>
+
+      <div class="date-card">
+        <span>Today</span>
+        <strong id="currentDate">Loading date...</strong>
+      </div>
+    </header>
+
+    <!-- Dashboard, Daily Tracker, Weekly Review, and future sections load here -->
+    <section class="content-area" id="contentArea"></section>
+  </main>
+
+  <!-- script.js must be saved in the SAME folder as index.html -->
+  <script src="script.js"></script>
+</body>
+</html>
