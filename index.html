@@ -14,7 +14,23 @@
 </head>
 
 <body>
-  <aside class="sidebar">
+  <button 
+  class="hamburger-btn" 
+  id="hamburgerBtn" 
+  aria-label="Open menu"
+  aria-controls="sidebar"
+  aria-expanded="false"
+>
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <button class="close-sidebar-btn" id="closeSidebarBtn" aria-label="Close menu">
+  ×
+</button>
     <div>
       <div class="brand">
         <div class="brand-icon">RS</div>

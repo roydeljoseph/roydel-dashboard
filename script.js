@@ -2070,3 +2070,45 @@ function removePlaceholderText(value) {
 
   return value;
 }
+// ============================
+// Mobile Hamburger Sidebar Menu
+// ============================
+
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+
+function openSidebar() {
+  sidebar.classList.add("sidebar-open");
+  sidebarOverlay.classList.add("active");
+  document.body.classList.add("menu-open");
+  hamburgerBtn.setAttribute("aria-expanded", "true");
+}
+
+function closeSidebar() {
+  sidebar.classList.remove("sidebar-open");
+  sidebarOverlay.classList.remove("active");
+  document.body.classList.remove("menu-open");
+  hamburgerBtn.setAttribute("aria-expanded", "false");
+}
+
+if (hamburgerBtn && sidebar && sidebarOverlay && closeSidebarBtn) {
+  hamburgerBtn.addEventListener("click", openSidebar);
+  closeSidebarBtn.addEventListener("click", closeSidebar);
+  sidebarOverlay.addEventListener("click", closeSidebar);
+
+  // Close menu when pressing Escape
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeSidebar();
+    }
+  });
+
+  // Close menu after clicking a sidebar link
+  const sidebarLinks = sidebar.querySelectorAll("a");
+
+  sidebarLinks.forEach(function (link) {
+    link.addEventListener("click", closeSidebar);
+  });
+}
