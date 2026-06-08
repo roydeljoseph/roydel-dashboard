@@ -1719,3 +1719,207 @@ body {
   background: rgba(35, 213, 171, 0.09);
   color: var(--text-main);
 }
+/* ============================
+   Roydel Dashboard Mobile Patch
+   Add this at the BOTTOM of style.css
+============================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Make images, charts, and wide content fit phones */
+img,
+canvas,
+svg,
+table {
+  max-width: 100%;
+}
+
+/* General dashboard containers */
+.dashboard,
+.dashboard-container,
+.main-container,
+.app,
+main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Make card grids responsive */
+.dashboard-grid,
+.cards-grid,
+.stats-grid,
+.resource-grid,
+.assessment-grid,
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+/* Make cards comfortable on small screens */
+.card,
+.dashboard-card,
+.stat-card,
+.progress-card,
+.resource-card,
+.assessment-card {
+  width: 100%;
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+/* Mobile-friendly setup checklist */
+.setup-checklist,
+.checklist,
+.week1-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.setup-checklist label,
+.checklist label,
+.week1-checklist label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.75rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* Make checkboxes easier to tap */
+input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* Progress bar should never overflow */
+.progress-bar,
+.progress-track {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+/* Buttons and links easier on mobile */
+button,
+.btn,
+a.button {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* Tables become scrollable instead of breaking layout */
+.table-wrap,
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Tablet and phone layout */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  .dashboard,
+  .dashboard-container,
+  .main-container,
+  .app,
+  main {
+    padding: 0.75rem;
+  }
+
+  .dashboard-grid,
+  .cards-grid,
+  .stats-grid,
+  .resource-grid,
+  .assessment-grid,
+  .subject-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card,
+  .dashboard-card,
+  .stat-card,
+  .progress-card,
+  .resource-card,
+  .assessment-card {
+    padding: 0.9rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+  }
+
+  .setup-checklist,
+  .checklist,
+  .week1-checklist {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small phone layout */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .dashboard,
+  .dashboard-container,
+  .main-container,
+  .app,
+  main {
+    padding: 0.6rem;
+  }
+
+  .card,
+  .dashboard-card,
+  .stat-card,
+  .progress-card,
+  .resource-card,
+  .assessment-card {
+    border-radius: 14px;
+    padding: 0.8rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .setup-checklist label,
+  .checklist label,
+  .week1-checklist label {
+    padding: 0.7rem;
+  }
+}
